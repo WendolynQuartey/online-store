@@ -33,7 +33,7 @@ public class Product {
     //endregion
 
     public void displayProduct(){
-        System.out.printf("id: %s %s - Price: $%.2f - department: %s%n",
+        System.out.printf("id: %s %s - Price: $%.2f - Department: %s%n",
                 this.getId(), this.getName(), this.getPrice(), this.getDepartment());
     }
 }

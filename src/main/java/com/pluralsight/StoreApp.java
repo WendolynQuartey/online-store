@@ -13,16 +13,7 @@ public class StoreApp {
     public static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        System.out.print("""
-                =====HOME=====
-                1-Display Products
-                2-Display Cart
-                3-Exit App
-                What would you like to do? """);
-
-        int userChoice = scanner.nextInt();
-
-       mainMenu(userChoice);
+       mainMenu();
     }
 
     public static ArrayList<Product> storeProducts() {
@@ -49,7 +40,16 @@ public class StoreApp {
         return inventory;
     }
 
-    public static void mainMenu(int userChoice){
+    public static void mainMenu(){
+        System.out.print("""
+                =====HOME=====
+                1-Display Products
+                2-Display Cart
+                3-Exit App
+                What would you like to do? """);
+
+        int userChoice = scanner.nextInt();
+
         switch (userChoice){
             case 1:
                 for (Product p : inventory) {
@@ -93,6 +93,17 @@ public class StoreApp {
                 filterProducts();
                 break;
             case 2:
+                System.out.println("What is the SKU of the item you want to add to your cart? ");
+                String addedItemId = scanner.nextLine();
+
+                for (Product p : inventory) {
+                     if (p.getId().equalsIgnoreCase(addedItemId)){
+                         p.displayProduct();
+                         cart.put(p.getId(), p);
+                         System.out.println(p.getName() + " has successfully been added to your cart");
+                         break;
+                     }
+                }
                 break;
             case 3:
                 break;
@@ -108,7 +119,7 @@ public class StoreApp {
         System.out.print("\nHow would you like to search? (Product Name/Price/Department? ");
         String searchCategory = scanner.nextLine();
 
-        System.out.print("\nWhat " + searchCategory + " are you searching for?");
+        System.out.print("\nWhat " + searchCategory + " are you searching for? ");
         String searchChoice = scanner.nextLine();
 
         String upperCaseSearch = searchChoice.toUpperCase();
