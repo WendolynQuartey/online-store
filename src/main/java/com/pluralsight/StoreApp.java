@@ -22,7 +22,7 @@ public class StoreApp {
 
         int userChoice = scanner.nextInt();
 
-        choiceScreen(userChoice);
+       mainMenu(userChoice);
     }
 
     public static ArrayList<Product> storeProducts() {
@@ -49,31 +49,33 @@ public class StoreApp {
         return inventory;
     }
 
-    public static void choiceScreen(int userChoice){
+    public static void mainMenu(int userChoice){
         switch (userChoice){
             case 1:
                 for (Product p : inventory) {
-                    System.out.printf("id: %s %s - Price: $%.2f - department: %s%n",
-                            p.getId(), p.getName(), p.getPrice(), p.getDepartment());
+                    p.displayProduct();
                 }
-//                System.out.print("""
-//                =====PRODUCTS=====
-//                1-Search
-//                2-Add to cart
-//                3-Go Back
-//                What would you like to do?
-//                """);
+                System.out.print("""
+                =====PRODUCTS=====
+                1-Search
+                2-Add to cart
+                3-Go Back
+                What would you like to do?
+                """);
+                int screenChoice = scanner.nextInt();
+
+                scanner.nextLine();
+                productsMenu(screenChoice);
                 break;
             case 2:
+                System.out.print("=====YOUR CART=====");
                 if (cart.isEmpty()){
                     System.out.println("Your cart is empty!");
                     break;
                 }
                 else {
-
                     for (Product p : cart.values()) {
-                        System.out.printf("id: %s %s - Price: $%.2f - department: %s%n",
-                                p.getId(), p.getName(), p.getPrice(), p.getDepartment());
+                        p.displayProduct();
                     }
                 }
                 break;
@@ -81,6 +83,45 @@ public class StoreApp {
                 break;
             default:
                 System.out.println("This is not an option!");
+                break;
+        }
+    }
+
+    public static void productsMenu(int userChoice){
+        switch (userChoice){
+            case 1:
+                filterProducts();
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            default:
+                System.out.println("This is not an option!");
+                break;
+        }
+    }
+
+    public static void filterProducts(){
+        System.out.println("=====SEARCH=====");
+
+        System.out.print("\nHow would you like to search? (Product Name/Price/Department? ");
+        String searchCategory = scanner.nextLine();
+
+        System.out.print("\nWhat " + searchCategory + " are you searching for?");
+        String searchChoice = scanner.nextLine();
+
+        String upperCaseSearch = searchChoice.toUpperCase();
+        for (Product tempProduct : inventory) {
+            if (tempProduct.getDepartment().toUpperCase().contains(upperCaseSearch)) {
+                tempProduct.displayProduct();
+            } else if (tempProduct.getName().toUpperCase().contains(upperCaseSearch)) {
+                tempProduct.displayProduct();
+            } else if (searchChoice.contains(".")){
+                if (tempProduct.getPrice() == (Double.parseDouble(searchChoice))) {
+                    tempProduct.displayProduct();
+                }
+            }
         }
     }
 

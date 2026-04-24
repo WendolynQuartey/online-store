@@ -31,4 +31,9 @@ public class Product {
         return department;
     }
     //endregion
+
+    public void displayProduct(){
+        System.out.printf("id: %s %s - Price: $%.2f - department: %s%n",
+                this.getId(), this.getName(), this.getPrice(), this.getDepartment());
+    }
 }
